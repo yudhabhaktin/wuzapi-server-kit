@@ -1,14 +1,16 @@
 # Third-party notices
 
 The release assets `wuzapi-<os>-<cpu>` (Linux amd64/arm64, Windows amd64, macOS
-amd64/arm64) are unmodified builds of
-WuzAPI v1.0.9 (https://github.com/asternic/wuzapi, commit `5db48b6`), built with Go 1.26.5:
+amd64/arm64) are builds of
+WuzAPI v1.1.3 (https://github.com/asternic/wuzapi, commit `62bee25`), built with Go 1.26.5:
 
 ```
 CGO_ENABLED=0 GOOS=<linux|windows|darwin> GOARCH=<amd64|arm64> go build -trimpath -ldflags "-s -w"
 ```
 
-Checksums are in `SHA256SUMS-wuzapi`. Nothing in this kit changes their source.
+Checksums are in `SHA256SUMS-wuzapi`. One local patch is applied
+(`patches/whatsapp-web-version.patch`): the WhatsApp web client revision is
+fetched at startup instead of being fixed at compile time.
 
 ## WuzAPI: MIT License
 
@@ -39,7 +41,7 @@ SOFTWARE.
 ## whatsmeow: Mozilla Public License 2.0
 
 WuzAPI is built on whatsmeow (https://github.com/tulir/whatsmeow), used unmodified at the
-version pinned in WuzAPI v1.0.9's `go.mod`. Its source code is available there, under the
+version pinned in WuzAPI v1.1.3's `go.mod`. Its source code is available there, under the
 MPL-2.0: https://www.mozilla.org/MPL/2.0/
 
-Other Go modules compiled in are listed, with their licences, in WuzAPI v1.0.9's `go.mod`.
+Other Go modules compiled in are listed, with their licences, in WuzAPI v1.1.3's `go.mod`.

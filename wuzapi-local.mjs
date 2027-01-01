@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const KIT_TAG = process.env.WUZAPI_KIT_TAG ?? 'v1.2.0'
+const KIT_TAG = process.env.WUZAPI_KIT_TAG ?? 'v1.3.0'
 const BASE = `https://github.com/yudhabhaktin/wuzapi-server-kit/releases/download/${KIT_TAG}`
 const DIR = '.wuzapi'
 

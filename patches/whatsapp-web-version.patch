@@ -1,0 +1,49 @@
+diff --git a/main.go b/main.go
+index c84cc34..c88521e 100644
+--- a/main.go
++++ b/main.go
+@@ -16,6 +16,7 @@ import (
+ 	"syscall"
+ 	"time"
+ 
++	"go.mau.fi/whatsmeow"
+ 	"go.mau.fi/whatsmeow/store"
+ 	"go.mau.fi/whatsmeow/store/sqlstore"
+ 	"go.mau.fi/whatsmeow/types"
+@@ -268,6 +269,24 @@ func isPrivateOrLoopback(ip net.IP) bool {
+ 	return false
+ }
+ 
++// refreshWhatsAppWebVersion asks web.whatsapp.com for its current client
++// revision and uses it for the handshake. Without this a whatsmeow build a
++// couple of weeks old is answered with err-client-outdated and never yields a
++// QR code.
++func refreshWhatsAppWebVersion() {
++	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	defer cancel()
++	client := &http.Client{Timeout: 10 * time.Second}
++	v, err := whatsmeow.GetLatestVersion(ctx, client)
++	if err != nil || v == nil || v.IsZero() {
++		log.Warn().Err(err).Str("version", store.GetWAVersion().String()).
++			Msg("Could not fetch the latest WhatsApp web version; using bundled")
++		return
++	}
++	store.SetWAVersion(*v)
++	log.Info().Str("version", v.String()).Msg("Using latest WhatsApp web version")
++}
++
+ func main() {
+ 	// Configure logging after loading .env, before emitting startup messages.
+ 	err := loadEnvAndConfigureLogging()
+@@ -275,6 +294,11 @@ func main() {
+ 		log.Warn().Err(err).Msg("It was not possible to load the .env file (it may not exist).")
+ 	}
+ 
++	// WhatsApp rejects connections from an outdated web client. The version
++	// compiled into whatsmeow lags the live web release, so refresh it from
++	// web.whatsapp.com at startup. Keep the bundled version if the fetch fails.
++	refreshWhatsAppWebVersion()
++
+ 	flag.Parse()
+ 	if _, err := getMediaStore(); err != nil {
+ 		log.Fatal().Err(err).Msg("Could not initialize media storage")

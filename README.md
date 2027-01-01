@@ -133,6 +133,13 @@ HTTPS; the webhook is HMAC-signed and the API needs the token either way.
 | Remove | `sudo ./setup-native.sh uninstall` | `docker compose --env-file .env down` |
 | Unlink the number | the app's console, or WhatsApp → Linked devices on the phone | same |
 
+Native and desktop binaries in this kit are WuzAPI v1.1.3 with
+`patches/whatsapp-web-version.patch` applied: the WhatsApp web client version is
+refreshed from web.whatsapp.com at startup, because a compile-time version goes
+stale within weeks and WhatsApp then rejects the handshake as `Client outdated`
+(no QR is ever produced). The Docker option runs the upstream
+`asternic/wuzapi:1.1.3` image, which is unpatched.
+
 A backup holds the device keys of the linked number: keep it encrypted and on
 the server's own backup, never in chat or email.
 

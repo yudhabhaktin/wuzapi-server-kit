@@ -3,7 +3,7 @@
 # WuzAPI speaks plain HTTP and its tokens control the WhatsApp number.
 services:
   wuzapi:
-    image: asternic/wuzapi:1.0.9
+    image: asternic/wuzapi:1.1.3
     command: ["-datadir", "/data"]
     restart: unless-stopped
     ports:
